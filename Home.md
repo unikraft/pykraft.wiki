@@ -21,6 +21,8 @@ Once go is installed, please run the `Makefile` to get dependencies and build th
 go get -v github.com/fatih/color
 go get -v github.com/akamensky/argparse
 go get -v github.com/awalterschulze/gographviz
+go get -v github.com/unikraft/tools/dependtool
+go get -v github.com/unikraft/tools/buildtool
 ```
 
 ## 2. Getting started 
