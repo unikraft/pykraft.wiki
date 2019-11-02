@@ -48,7 +48,7 @@ The dependency analysis tool uses the following arguments:
 * `-w` or `--waitTime`: the time (in secondes) for external tests. By default, this argument is set to **60** 
 secondes. [_dynamic analysis_]
 * `-t` or `--testFile`: the path to the test file (.txt). [dynamic analysis]
-* `-c` or `--c`: the path to the config file (.txt). [dynamic analysis]
+* `-c` or `--configFile`: the path to the config file (.txt). [dynamic analysis]
 
 **Note:** Several test and config files can be respectively found in the _tests_ and _config_ folders within the dependency analysis folder. 
 
