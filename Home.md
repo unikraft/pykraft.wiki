@@ -21,8 +21,6 @@ Once go is installed, please run the `Makefile` to get dependencies and build th
 go get -v github.com/fatih/color
 go get -v github.com/akamensky/argparse
 go get -v github.com/awalterschulze/gographviz
-go get -v github.com/unikraft/tools/dependtool
-go get -v github.com/unikraft/tools/buildtool
 ```
 
 ## 2. Getting started 
@@ -43,16 +41,16 @@ The dependency analysis tool relied on two sub-modules: static and dynamic analy
 The dependency analysis tool uses the following arguments:
 
 * `-p` or `--program`: the name (or path) of the application to analyse. This argument is **required**.
-* `-d` or `--display`: save results as txt file(s) and graph(s) as PNG file(s). By default, this argument is set to **false**
-* `-v` or `--verbose`: computes dependencies of dependency. By default, this argument is set to **false**
+* `--saveOutput`: save results as txt file(s) and graph(s) as PNG file(s). By default, this argument is set to **false**
+* `--fullDeps`: computes dependencies of dependency. By default, this argument is set to **false**
 
 * `-o` or `--options`: extra options/parameters needed by a given application (e.g, configuration file, pid file, ...). [_dynamic analysis_]
 * `-w` or `--waitTime`: the time (in secondes) for external tests. By default, this argument is set to **60** 
 secondes. [_dynamic analysis_]
 * `-t` or `--testFile`: the path to the test file (.txt). [dynamic analysis]
-* `-b` or `--background`: specify if a given process is a daemon process (e.g., database, ...). By default, this argument is set to **true**. [_dynamic analysis_]
+* `-c` or `--c`: the path to the config file (.txt). [dynamic analysis]
 
-**Note:** Several test files can be found in the _tests_ folder within the dependency analysis folder. 
+**Note:** Several test and config files can be respectively found in the _tests_ and _config_ folders within the dependency analysis folder. 
 
 ### 3.2 Automatic Build Tool
 
@@ -79,9 +77,9 @@ The automatic build tool uses the following arguments:
 ### Examples:
 
 ```
-./tools -p /home/unicore/mini_httpd/mini_httpd -b -w 10
-./tools -p /home/unicore/mysql/mysqld -b -w 120 -o "--pid-file=/run/mysqld/mysqld.pid"
-./tools -p /usr/sbin/nginx -v -d -b -t home/unicore/tests/test_http.txt
+./tools -p /home/unicore/mini_httpd/mini_httpd -w 10
+./tools -p /home/unicore/mysql/mysqld -w 120 -o "--pid-file=/run/mysqld/mysqld.pid"
+./tools -p /usr/sbin/nginx -v -d -t home/unicore/tests/test_http.txt
 ./tools -p /usr/sbin/nginx -w 10 -u /home/unicore/unikraft/ -s /home/unicore/mini_httpd/mini_httpd_src/
 ./tools -p /home/unicore/temp/sqlite_src/sqlite3 -w 10 -v -u /home/unicore/unikraft/ -s /home/unicore/temp/sqlite_src/ -m /home/unicore/temp/sqlite_src/makefile
 ```
