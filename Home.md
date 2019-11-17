@@ -25,12 +25,15 @@ go get -v github.com/awalterschulze/gographviz
 
 ## 2. Getting started 
 
-As stated previously, the toolchain contains 5 different tools. You can either completely run the toolchain or specify which tool to use. The default behaviour executes all the tools. To execute a specific tool, use one of the following arguments:
+As stated previously, the toolchain contains 5 different tools. You can either completely run the toolchain or specify which tool to use. The default behaviour executes all the tools (except the crawler one). To execute a specific tool, use one of the following arguments:
 
 * `--dep`: runs only the dependency analysis tool.
 * `--build`: runs only the automatic build tool.
 * `--verif`: runs only the dependency analysis tool (**Not implemented**).
 * `--perf`: runs only the dependency analysis tool (**Not implemented**).
+
+Outside the toolchain:
+* `--crawler`: run only the crawler tool. It creates a graph which represents dependencies of dependencies.
 
 ### 3.1 Dependency analysis Tool
 
@@ -50,7 +53,9 @@ secondes. [_dynamic analysis_]
 * `-t` or `--testFile`: the path to the test file (.txt). [dynamic analysis]
 * `-c` or `--configFile`: the path to the config file (.txt). [dynamic analysis]
 
-**Note:** Several test and config files can be respectively found in the _tests_ and _config_ folders within the dependency analysis folder. 
+**Note1:** Several test and config files can be respectively found in the _tests_ and _config_ folders within the dependency analysis folder.
+
+**Note2:** To execute tests on stdin, add the `[STDIN]` flag within your test files (view `/dependtool/tests/test_sqlite.txt`).
 
 ### 3.2 Automatic Build Tool
 
@@ -58,7 +63,7 @@ Given a list of dependencies obtained with the dependency analysis tool, the too
 
 Please read the Unikraft's documentation to get further information: [http://www.unikraft.org](http://www.unikraft.org)
 
-**Important:** You must download [Unikraft](https://github.com/unikraft/unikraft) and have the following structure to use the automatic build tool: 
+**Important:** The tool checks if you already set the unikraft workspace. If no, it will do it and set the unikraft workspace. If you already have unikraft, you must have the following structure to use the automatic build tool: 
 
 ```
 my-workspace/
@@ -74,12 +79,38 @@ The automatic build tool uses the following arguments:
 * `-s` or `--sources`: the path of the application to build as unikernel. This argument is **required**.
 * `-m` or `--makefile`: specify a makefile configuration to add to the `makefile.uk`.
 
-### Examples:
+### Toolchain Examples:
 
 ```
-./tools -p /home/unicore/mini_httpd/mini_httpd -w 10
-./tools -p /home/unicore/mysql/mysqld -w 120 -o "--pid-file=/run/mysqld/mysqld.pid"
-./tools -p /usr/sbin/nginx -v -d -t home/unicore/tests/test_http.txt
+./tools --dep -p /home/unicore/mini_httpd/mini_httpd -w 10
+./tools --dep -p /home/unicore/mysql/mysqld -w 120 -o "--pid-file=/run/mysqld/mysqld.pid"
+./tools --dep -p /usr/sbin/nginx --fullDeps --saveOutput -t home/unicore/tests/test_http.txt
+```
+
+```
 ./tools -p /usr/sbin/nginx -w 10 -u /home/unicore/unikraft/ -s /home/unicore/mini_httpd/mini_httpd_src/
-./tools -p /home/unicore/temp/sqlite_src/sqlite3 -w 10 -v -u /home/unicore/unikraft/ -s /home/unicore/temp/sqlite_src/ -m /home/unicore/temp/sqlite_src/makefile
+./tools -p /home/unicore/temp/sqlite_src/sqlite3 -t /home/unicore/tests/test_sqlite.txt -s /home/unicore/temp/sqlite_src/ -m /home/unicore/temp/sqlite_src/makefile
+```
+
+### Unikraft Crawler tool
+
+The Unikraft Crawler allows to create a graph of dependencies of unikraft micro-libraries. It works as follow:
+
+1. It needs as input either a list of libraries folder (specified within a  text file - see below) or the path to a particular folder to explore.   
+2. Then it crawls each library's _Config.uk_ (including the multiple ones in the main Unikraft repo).
+3. Finally, it generates a dependencies graph whenever a _Config.uk_ has a **select** keyword.
+
+To crawler needs the following arguments:
+
+* `--output` or `-o`: the path to the output file (.dot).
+* `--libs` or `-l`: the path to a text file that contains the list of libraries
+to crawl (as absolute path).
+* `--repository` or `-r`: the path to the repository to crawl (as absolute path).
+* `--full` or `-f`: specifies if other _Config_ fields must be considered. By 
+default, this argument is set to **false**
+
+### Crawler Tool Examples:
+```
+./tools --crawler -l /home/unicore/temp/libs.txt -o /home/unicore/temp
+./tools --crawler -r /home/unicore/temp/unikraft -o /home/unicore/temp
 ```
