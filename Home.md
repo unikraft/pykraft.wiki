@@ -1,8 +1,8 @@
-# UNICORE tools
+# Unikraft tools
 
-Welcome to the UNICORE tools wiki!
+Welcome to the Unikraft tools wiki!
 
-The UNICORE tools are a set of tools to automatically build images of operating systems targeting applications. The toolchain will include the following tools:
+The Unikraft tools are a set of tools to automatically build images of operating systems targeting applications. The toolchain will include the following tools:
 1. **Decomposition tool** to assist developers in breaking existing monolithic software into smaller components.
 2. **Dependency analysis tool** to analyse existing, unmodified applications to determine which set of libraries and OS primitives are absolutely necessary for correct execution.
 3. **Automatic build tool** to match the requirements derived by the dependency analysis tools to the available libraries constructed by the OS decomposition tools.
@@ -82,14 +82,14 @@ The automatic build tool uses the following arguments:
 ### Toolchain Examples:
 
 ```
-./tools --dep -p /home/unicore/mini_httpd/mini_httpd -w 10
-./tools --dep -p /home/unicore/mysql/mysqld -w 120 -o "--pid-file=/run/mysqld/mysqld.pid"
-./tools --dep -p /usr/sbin/nginx --fullDeps --saveOutput -t home/unicore/tests/test_http.txt
+./tools --dep -p /home/unikraft/mini_httpd/mini_httpd -w 10
+./tools --dep -p /home/unikraft/mysql/mysqld -w 120 -o "--pid-file=/run/mysqld/mysqld.pid"
+./tools --dep -p /usr/sbin/nginx --fullDeps --saveOutput -t home/unikraft/tests/test_http.txt
 ```
 
 ```
-./tools -p /usr/sbin/nginx -w 10 -u /home/unicore/unikraft/ -s /home/unicore/mini_httpd/mini_httpd_src/
-./tools -p /home/unicore/temp/sqlite_src/sqlite3 -t /home/unicore/tests/test_sqlite.txt -s /home/unicore/temp/sqlite_src/ -m /home/unicore/temp/sqlite_src/makefile
+./tools -p /usr/sbin/nginx -w 10 -u /home/unikraft/unikraft/ -s /home/unikraft/mini_httpd/mini_httpd_src/
+./tools -p /home/unikraft/temp/sqlite_src/sqlite3 -t /home/unikraft/tests/test_sqlite.txt -s /home/unikraft/temp/sqlite_src/ -m /home/unikraft/temp/sqlite_src/makefile
 ```
 
 ### Unikraft Crawler tool
@@ -111,6 +111,6 @@ default, this argument is set to **false**
 
 ### Crawler Tool Examples:
 ```
-./tools --crawler -l /home/unicore/temp/libs.txt -o /home/unicore/temp
-./tools --crawler -r /home/unicore/temp/unikraft -o /home/unicore/temp
+./tools --crawler -l /home/unikraft/temp/libs.txt -o /home/unikraft/temp
+./tools --crawler -r /home/unikraft/temp/unikraft -o /home/unikraft/temp
 ```
