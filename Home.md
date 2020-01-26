@@ -30,7 +30,7 @@ As stated previously, the toolchain contains 5 different tools. You can either c
 
 * `--dep`: runs only the dependency analysis tool.
 * `--build`: runs only the automatic build tool.
-* `--verif`: runs only the dependency analysis tool (**Not implemented**).
+* `--verif`: runs only the dependency analysis tool (_prototype_).
 * `--perf`: runs only the dependency analysis tool (**Not implemented**).
 
 Outside the toolchain:
