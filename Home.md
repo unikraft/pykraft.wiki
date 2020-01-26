@@ -79,17 +79,32 @@ The automatic build tool uses the following arguments:
 * `-s` or `--sources`: the path of the application to build as unikernel. This argument is **required**.
 * `-m` or `--makefile`: specify a makefile configuration to add to the `makefile.uk`.
 
+### 3.3 Verification Tool
+
+The verification tool ensures that the newly built app (unikernel) is equivalent to the initial one. For now, the tool uses fuzz-testing (from dependency analysis) and performs a diff on their output.
+
+The verification tool uses the following arguments:
+* `-p` or `--program`: the name (or path) of the application to analyse. This argument is **required**.
+* `-u` or `--unikraft`: the path of the root folder that contains Unikraft (see below). This argument is **required**.
+* `-t` or `--testFile`: the path to the test file (.txt).
+* `-c` or `--configFile`: the path to the config file (.txt).
+
+
 ### Toolchain Examples:
 
 ```
 ./tools --dep -p /home/unikraft/mini_httpd/mini_httpd -w 10
 ./tools --dep -p /home/unikraft/mysql/mysqld -w 120 -o "--pid-file=/run/mysqld/mysqld.pid"
-./tools --dep -p /usr/sbin/nginx --fullDeps --saveOutput -t home/unikraft/tests/test_http.txt
+./tools --dep -p /usr/sbin/nginx --fullDeps --saveOutput -t /home/unikraft/tests/test_http.txt
 ```
 
 ```
 ./tools -p /usr/sbin/nginx -w 10 -u /home/unikraft/unikraft/ -s /home/unikraft/mini_httpd/mini_httpd_src/
 ./tools -p /home/unikraft/temp/sqlite_src/sqlite3 -t /home/unikraft/tests/test_sqlite.txt -s /home/unikraft/temp/sqlite_src/ -m /home/unikraft/temp/sqlite_src/makefile
+```
+
+```
+./tools --verif -p sqlite3 -t /home/unikraft/tests/test_sqlite.txt -u /home/unikraft/
 ```
 
 ### Unikraft Crawler tool
